@@ -94,6 +94,11 @@ python scripts/analyze.py --netlist x.net --bom y.csv --mcu STM32F103C8 --out re
 功能链路 Type-C→TP4056充电（CE接VBUS，插线即充）→锂电池→开关→NE555→LED 呼吸；原理图见 `examples/real_555/sch.png`。
 
 ## 七、复现与测试
+> 一键自检（真实逐个运行各功能，输出 PASS/FAIL）：
+> ```bash
+> python scripts/selfcheck.py --eprj3 "<工程.eprj3>"   # 有编辑器时；省略 --eprj3 则只测内置用例
+> ```
+
 ```bash
 python -m unittest discover -s tests -v        # 14 用例（5 文件）
 python scripts/agent.py --project "<工程.eprj3>" --mcu STC32G --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" --symptom "单片机一直复位" --ask "全面检查" --out reports
