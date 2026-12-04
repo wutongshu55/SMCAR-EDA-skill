@@ -1,0 +1,65 @@
+{
+  "name": "电磁门检测主板-测试工程",
+  "description": "用于验证skill的示例工程（模拟第二十二届智能车电磁门检测主板）",
+  "components": [
+    {
+      "id": "U1",
+      "designator": "U1",
+      "name": "STC32G12K128",
+      "value": "STC32G",
+      "footprint": "LQFP44",
+      "pins": [
+        {"number": "1", "name": "P1.0", "function": "ADC0", "net": "EM_SENSOR_1"},
+        {"number": "2", "name": "P1.0", "function": "XTAL_IN", "net": "XTAL_IN"},
+        {"number": "3", "name": "P0.0", "function": "ADC1", "net": "EM_SENSOR_2"},
+        {"number": "4", "name": "P3.0", "function": "PWM0", "net": "MOTOR_IN1"},
+        {"number": "5", "name": "P3.1", "function": "PWM1", "net": "MOTOR_IN2"},
+        {"number": "6", "name": "P1.5", "function": "I2C_SDA", "net": "OLED_SDA"},
+        {"number": "7", "name": "P1.6", "function": "I2C_SCL", "net": "OLED_SCL"},
+        {"number": "8", "name": "VDD", "function": "POWER", "net": "3V3"},
+        {"number": "9", "name": "VSS", "function": "GND", "net": "GND"}
+      ]
+    },
+    {
+      "id": "U2",
+      "designator": "U2",
+      "name": "TPS563201",
+      "value": "7.4V转5V",
+      "footprint": "SOT-23-6",
+      "pins": []
+    },
+    {
+      "id": "U3",
+      "designator": "U3",
+      "name": "AMS1117-3.3",
+      "value": "5V转3.3V",
+      "footprint": "SOT-223",
+      "pins": []
+    },
+    {
+      "id": "U4",
+      "designator": "U4",
+      "name": "OPA2350",
+      "value": "电磁信号调理",
+      "footprint": "MSOP-8",
+      "pins": []
+    },
+    {
+      "id": "U5",
+      "designator": "U5",
+      "name": "DRV8701",
+      "value": "电机驱动",
+      "footprint": "HTSSOP-16",
+      "pins": []
+    }
+  ],
+  "nets": [
+    {"id": "N1", "name": "3V3", "type": "power"},
+    {"id": "N2", "name": "5V", "type": "power"},
+    {"id": "N3", "name": "GND", "type": "ground"},
+    {"id": "N4", "name": "EM_SENSOR_1", "type": "signal"},
+    {"id": "N5", "name": "MOTOR_IN1", "type": "signal"},
+    {"id": "N6", "name": "OLED_SDA", "type": "signal"},
+    {"id": "N7", "name": "OLED_SCL", "type": "signal"}
+  ]
+}
