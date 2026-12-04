@@ -90,7 +90,7 @@
                 "A1B12": {
                     "name": "GND",
                     "number": "A1B12",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -100,7 +100,7 @@
                 "A4B9": {
                     "name": "VBUS",
                     "number": "A4B9",
-                    "net": "",
+                    "net": "VBUS",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -190,7 +190,7 @@
                 "B4A9": {
                     "name": "VBUS",
                     "number": "B4A9",
-                    "net": "",
+                    "net": "VBUS",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -200,7 +200,7 @@
                 "B1A12": {
                     "name": "GND",
                     "number": "B1A12",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -246,7 +246,7 @@
                 "1": {
                     "name": "TEMP",
                     "number": "1",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -256,7 +256,7 @@
                 "2": {
                     "name": "PROG",
                     "number": "2",
-                    "net": "",
+                    "net": "PROG",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -266,7 +266,7 @@
                 "3": {
                     "name": "GND",
                     "number": "3",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -276,7 +276,7 @@
                 "4": {
                     "name": "VCC",
                     "number": "4",
-                    "net": "",
+                    "net": "VBUS",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -286,7 +286,7 @@
                 "5": {
                     "name": "BAT",
                     "number": "5",
-                    "net": "",
+                    "net": "VBAT",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -296,7 +296,7 @@
                 "6": {
                     "name": "STDBY",
                     "number": "6",
-                    "net": "CONT",
+                    "net": "",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -306,7 +306,7 @@
                 "7": {
                     "name": "CHRG",
                     "number": "7",
-                    "net": "TIMING",
+                    "net": "",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -316,7 +316,7 @@
                 "8": {
                     "name": "CE",
                     "number": "8",
-                    "net": "DISCH",
+                    "net": "VBUS",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -326,7 +326,7 @@
                 "9": {
                     "name": "EP",
                     "number": "9",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -372,7 +372,7 @@
                 "1": {
                     "name": "1",
                     "number": "1",
-                    "net": "",
+                    "net": "VBUS",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -382,7 +382,7 @@
                 "2": {
                     "name": "2",
                     "number": "2",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -428,7 +428,7 @@
                 "1": {
                     "name": "1",
                     "number": "1",
-                    "net": "",
+                    "net": "VBAT",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -438,7 +438,7 @@
                 "2": {
                     "name": "2",
                     "number": "2",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -514,7 +514,7 @@
                 "4": {
                     "name": "4",
                     "number": "4",
-                    "net": "",
+                    "net": "VCC",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -524,7 +524,7 @@
                 "5": {
                     "name": "5",
                     "number": "5",
-                    "net": "",
+                    "net": "VBAT",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -570,7 +570,7 @@
                 "1": {
                     "name": "1",
                     "number": "1",
-                    "net": "",
+                    "net": "VBAT",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -580,7 +580,7 @@
                 "2": {
                     "name": "2",
                     "number": "2",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -643,7 +643,7 @@
                 "2": {
                     "name": "2",
                     "number": "2",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -689,7 +689,7 @@
                 "1": {
                     "name": "GND",
                     "number": "1",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -699,7 +699,7 @@
                 "2": {
                     "name": "TRIG",
                     "number": "2",
-                    "net": "",
+                    "net": "TIMING",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -709,7 +709,7 @@
                 "3": {
                     "name": "OUT",
                     "number": "3",
-                    "net": "",
+                    "net": "LED_OUT",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -719,7 +719,7 @@
                 "4": {
                     "name": "RESET",
                     "number": "4",
-                    "net": "",
+                    "net": "VCC",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -729,7 +729,7 @@
                 "5": {
                     "name": "CONT",
                     "number": "5",
-                    "net": "",
+                    "net": "CONT",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -739,7 +739,7 @@
                 "6": {
                     "name": "THRES",
                     "number": "6",
-                    "net": "",
+                    "net": "TIMING",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -749,7 +749,7 @@
                 "7": {
                     "name": "DISCH",
                     "number": "7",
-                    "net": "",
+                    "net": "DISCH",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -759,7 +759,7 @@
                 "8": {
                     "name": "VCC",
                     "number": "8",
-                    "net": "",
+                    "net": "VCC",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -812,7 +812,7 @@
                 "1": {
                     "name": "1",
                     "number": "1",
-                    "net": "",
+                    "net": "VCC",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -941,7 +941,7 @@
                 "2": {
                     "name": "2",
                     "number": "2",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -1050,7 +1050,7 @@
                 "1": {
                     "name": "K",
                     "number": "1",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -1116,7 +1116,7 @@
                 "2": {
                     "name": "2",
                     "number": "2",
-                    "net": "",
+                    "net": "GND",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {
@@ -1154,6 +1154,30 @@
             }
         },
         "netRule": {
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBAT": {
+                "net": "VBAT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VCC": {
+                "net": "VCC",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
             "DISCH": {
                 "net": "DISCH",
                 "ruleMap": {

@@ -13,4 +13,7 @@
   真实审查：0 ERROR / 15 WARN（整板 14 元件均为 Extended Part）。
 - 测试：`tests/` 5 个文件 14 用例（unittest）全绿。
 - 交付：README（含目标验收表）、演示脚本 video.md、本 DEVLOG、.gitignore。
-- 待办：录制演示视频；推送到 GitHub 公开仓库。
+- 待办：录制演示视频；推送到 GitHub 公开仓库。- **修复 555 呼吸灯板连线**：真实网表核查发现原有网络标签坐标错配，导致 TP4056 引脚错连（CE→DISCH 等）、
+  电源网(VBUS/VCC/VBAT/GND)全部缺失，板子不可用。已用 EDA CLI 删除 35 个错误标签，按正确拓扑在每个引脚
+  坐标重放 41 个网络标签（并将 TP4056 CE 改接 VBUS 实现"插 Type-C 即充电"）。重新导出真实网表复查：
+  9 个网络全部正确（VBUS5/VCC4/VBAT4/GND13/TIMING4/LED_OUT4/DISCH3/PROG2/CONT2），并导出原理图 PNG。
