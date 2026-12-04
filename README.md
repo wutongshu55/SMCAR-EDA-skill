@@ -30,7 +30,7 @@
 ## 三、统一入口 + 实时进度页
 ```bash
 # 一条命令串起四件套，并生成《硬件排查测试报告》与 status.html
-python scripts/agent.py --project examples/board22.json --mcu STC32G \
+python scripts/agent.py --project "<工程.eprj3 或 工程目录>" --mcu STC32G \
     --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" \
     --symptom "单片机一直复位" --ask "全面检查这块智能车主板" --out reports
 # 产出：reports/硬件排查测试报告.md、reports/status.html（3s自动刷新的进度监控页）、各子报告
@@ -57,10 +57,12 @@ python scripts/agent.py --project examples/board22.json --mcu STC32G \
 - **交互与生成层**：自然语言交互（宿主 Agent）→ 调用脚本计算/生成；可离线跑，也可用 CLI 直连编辑器导出。
 - **知识库（RAG）**：`knowledge/` 内置基础库清单、平替映射、MCU 引脚表、电气规则（可替换为真实规格书/历年方案）。
 
-## 五、快速开始（三种数据来源）
+## 五、快速开始（直接读 .eprj3 工程）
+> 直接传嘉立创 `.eprj3` 工程文件或工程目录即可——skill 会用 easyeda-cli 打开并导出**真实网表**再分析，**无需手写 JSON**。
+
 ```bash
-# ① 直接审查嘉立创工程（离线）
-python scripts/analyze.py --project <工程.eprj3 或 board22.json> --mcu STC32G --out report
+# ① 直接审查嘉立创工程 .eprj3（推荐；自动导出真实网表）
+python scripts/analyze.py --project <工程.eprj3 或 工程目录> --mcu STC32G --out report
 # ② easyeda-cli 从运行中的编辑器真实导出网表后再审查
 lceda-pro session list
 python scripts/export_from_eda.py --session <id> --out eda_export
@@ -77,7 +79,7 @@ python scripts/analyze.py --netlist x.net --bom y.csv --mcu STM32F103C8 --out re
 ## 七、复现与测试
 ```bash
 python -m unittest discover -s tests -v        # 14 用例（5 文件）
-python scripts/agent.py --project examples/board22.json --mcu STC32G --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" --symptom "单片机一直复位" --ask "全面检查" --out reports
+python scripts/agent.py --project "<工程.eprj3>" --mcu STC32G --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" --symptom "单片机一直复位" --ask "全面检查" --out reports
 ```
 
 ## 八、目标验收表

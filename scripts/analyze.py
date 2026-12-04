@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""一键分析：工程(.eprj3/JSON) 或 网表+BOM → 综合报告(report.md) + 协同头文件(pin_def.h)。
+"""一键分析：工程(.eprj3 文件/目录) 或 网表+BOM → 综合报告(report.md) + 协同头文件(pin_def.h)。
 
 数据来源（与 easyeda 结合）：
-  1) --project <工程.eprj3 或 解析后JSON>   # 离线提取网表+BOM
-  2) --netlist <file.net> [--bom <file.csv>]  # 嘉立创JSON网表 或 Protel网表
+  1) --project <工程.eprj3 或 工程目录>   # 用 easyeda-cli 真实打开并导出真实网表后审查（推荐）
+  2) --project <解析后JSON>               # 兼容旧用法
+  3) --netlist <file.net> [--bom <csv>]   # 嘉立创JSON网表 或 Protel网表
 """
 import argparse
 import os
@@ -20,7 +21,7 @@ from bom_checker import check_bom
 from pin_checker import check_pins
 from electrical_checker import check_electrical
 from pin_def_generator import gen_pin_def
-from eda_source import load_project, project_to_inputs
+from eda_source import (load_project, project_to_inputs, is_eprj3, export_netlist_via_cli)
 
 
 def read_bom(path):
@@ -70,8 +71,8 @@ def build_report(source_label, args, parsed, bomres, pinres, eleres, header):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="智能车硬件排雷与协同 - 工程/网表/BOM 审查")
-    ap.add_argument("--project", help="嘉立创 .eprj3 工程或解析后 JSON（离线提取网表+BOM）")
+    ap = argparse.ArgumentParser(description="智能车硬件排雷与协同 - 工程(.eprj3)/网表/BOM 审查")
+    ap.add_argument("--project", help="嘉立创 .eprj3 工程文件或工程目录（用 easyeda-cli 真实导出网表）；或解析后 JSON")
     ap.add_argument("--netlist", help="嘉立创JSON网表 或 Protel .net")
     ap.add_argument("--bom", help="BOM .csv（可选，覆盖/补充）")
     ap.add_argument("--mcu", default="STM32F103C8", help="MCU 型号（见 knowledge/mcu_pins.json）")
@@ -79,15 +80,17 @@ def main():
     a = ap.parse_args()
 
     if a.project:
-        parsed, bom_default = project_to_inputs(load_project(a.project))
-        bom = read_bom(a.bom) if a.bom else bom_default
+        if is_eprj3(a.project):
+            npath = export_netlist_via_cli(a.project)
+            parsed = parse_netlist(npath)
+            bom = read_bom(a.bom) if a.bom else (parsed.get("bom") or [])
+        else:
+            parsed, bom_default = project_to_inputs(load_project(a.project))
+            bom = read_bom(a.bom) if a.bom else bom_default
         source_label = a.project
     elif a.netlist:
         parsed = parse_netlist(a.netlist)
-        if a.bom:
-            bom = read_bom(a.bom)
-        else:
-            bom = parsed.get("bom") or []
+        bom = read_bom(a.bom) if a.bom else (parsed.get("bom") or [])
         source_label = a.netlist
     else:
         ap.error("请提供 --project 或 --netlist")

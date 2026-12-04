@@ -37,7 +37,7 @@ description: >-
 
 ## 统一入口（含实时进度页）
 ```bash
-python scripts/agent.py --project examples/board22.json --mcu STC32G \
+python scripts/agent.py --project "<工程.eprj3 或 工程目录>" --mcu STC32G \
   --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" \
   --symptom "单片机一直复位" --ask "全面检查" --out reports
 ```
@@ -47,7 +47,7 @@ python scripts/agent.py --project examples/board22.json --mcu STC32G \
 ## 数据来源（与 easyeda 结合）
 | 方式 | 命令 |
 |------|------|
-| ① 直接审查工程（离线） | `analyze.py --project 工程.eprj3/board22.json --mcu STC32G` |
+| ① 直接读工程 `.eprj3` | `analyze.py --project 工程.eprj3 --mcu STC32G`（自动用 easyeda-cli 导出真实网表） |
 | ② CLI 真实导出网表 | `export_from_eda.py --session <id>` → `analyze.py --netlist ...` |
 | ③ 手动导出网表+BOM | `analyze.py --netlist x.net --bom y.csv` |
 

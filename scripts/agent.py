@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """智能车「老司机」——统一自然语言入口。
 
-把四大能力串起来：
+四大能力串起来，输入可直接给 `.eprj3` 工程（内部自动转真实网表），无需手写 JSON：
   - 引脚冲突自检/智能规划   (analyze.py / pin_checker)
   - 经典外围电路一键生成     (power_circuit_generator / signal_chain_generator)
   - DFM+基础库+上电清单      (bom_dfm_checker)
   - 软硬件联调 Debug         (debug_assistant / pin_mapping_generator)
 
 用法示例：
-  python scripts/agent.py --project examples/board22.json --mcu STC32G \
+  python scripts/agent.py --project "<工程.eprj3 或 工程目录>" --mcu STC32G \
       --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" \
       --symptom "单片机一直复位" --ask "全面检查这块智能车主板" --out reports
-
-产出：reports/硬件排查测试报告.md + reports/status.html（监控进度）+ 各子报告。
 """
 import argparse
 import html
@@ -23,8 +21,10 @@ import sys
 import time
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
+from eda_source import is_eprj3, materialize_project_json  # noqa: E402
 
 
 def _run(script, args):
@@ -53,8 +53,7 @@ class Runner:
         rc, out, dt = _run(script, args)
         status = "OK" if rc == 0 else "FAIL"
         saved = self._save(save_as, out) if save_as else None
-        self.steps.append({"name": name, "status": status, "sec": dt,
-                           "out": out, "saved": saved})
+        self.steps.append({"name": name, "status": status, "sec": dt, "out": out, "saved": saved})
         self.write_status()
         print("    -> %s (%.2fs)" % (status, dt))
         return rc, out
@@ -100,9 +99,9 @@ tr.fail td:first-child{border-left:4px solid #ef4444}pre{white-space:pre-wrap;ma
 
 
 def main():
-    ap = argparse.ArgumentParser(description="智能车老司机 · 统一自然语言入口")
+    ap = argparse.ArgumentParser(description="智能车老司机 · 统一自然语言入口（支持 .eprj3 工程）")
     ap.add_argument("--ask", default="", help="自然语言需求（关键词路由）")
-    ap.add_argument("--project", help="解析后工程 JSON（如 examples/board22.json）")
+    ap.add_argument("--project", help="嘉立创 .eprj3 工程文件/工程目录（推荐）或解析后 JSON")
     ap.add_argument("--mcu", default="STC32G", help="MCU 型号")
     ap.add_argument("--power", help='电源需求，如 "5V转3.3V 500mA LDO"')
     ap.add_argument("--signal", help="信号调理需求，如 电磁信号调理")
@@ -136,34 +135,41 @@ def main():
                ["--input", signal], "signal.txt")
         ran += 1
 
-    # 3) 工程相关（引脚/DFM/映射/Debug）
+    # 3) 工程相关
     if a.project:
+        # 给 .eprj3 时，其它子脚本需要「解析后工程 JSON」，这里自动物化一份
+        proj_json = a.project
+        if is_eprj3(a.project):
+            try:
+                proj_json = materialize_project_json(a.project)
+            except Exception as e:
+                print("[!] .eprj3 转换失败，其余工程步骤将跳过: " + str(e))
+                proj_json = None
         r.step("引脚冲突自检 + 电气/BOM 审查", "analyze.py",
-               ["--project", a.project, "--mcu", a.mcu, "--out", os.path.join(out, "analyze_report")],
-               None)
+               ["--project", a.project, "--mcu", a.mcu, "--out", os.path.join(out, "analyze_report")], None)
         ran += 1
-        r.step("软硬件协同·引脚映射表", "pin_mapping_generator.py",
-               ["--project", a.project, "--mcu", a.mcu, "--format", "markdown",
-                "--output", os.path.join(out, "pin_mapping.md")], "pin_mapping.txt")
-        ran += 1
-        r.step("打样前 DFM + 上电前静态测试清单", "bom_dfm_checker.py",
-               ["--project", a.project, "--generate-power-on-checklist",
-                "--output", os.path.join(out, "power_on_checklist.md")], "dfm.txt")
-        ran += 1
-        sym = a.symptom
-        if not sym and any(k in ask for k in ["复位", "发热", "不转", "通信", "异常", "故障", "不通"]):
-            sym = ask
-        if sym:
-            r.step("软硬件联调 Debug(" + sym + ")", "debug_assistant.py",
-                   ["--project", a.project, "--symptom", sym,
-                    "--output", os.path.join(out, "debug_tree.md")], "debug.txt")
+        if proj_json:
+            r.step("软硬件协同·引脚映射表", "pin_mapping_generator.py",
+                   ["--project", proj_json, "--mcu", a.mcu, "--format", "markdown",
+                    "--output", os.path.join(out, "pin_mapping.md")], "pin_mapping.txt")
             ran += 1
+            r.step("打样前 DFM + 上电前静态测试清单", "bom_dfm_checker.py",
+                   ["--project", proj_json, "--generate-power-on-checklist",
+                    "--output", os.path.join(out, "power_on_checklist.md")], "dfm.txt")
+            ran += 1
+            sym = a.symptom
+            if not sym and any(k in ask for k in ["复位", "发热", "不转", "通信", "异常", "故障", "不通"]):
+                sym = ask
+            if sym:
+                r.step("软硬件联调 Debug(" + sym + ")", "debug_assistant.py",
+                       ["--project", proj_json, "--symptom", sym,
+                        "--output", os.path.join(out, "debug_tree.md")], "debug.txt")
+                ran += 1
 
     if ran == 0:
         print("未识别到任务。示例：")
-        print('  python scripts/agent.py --project examples/board22.json --mcu STC32G '
-              '--power "5V转3.3V 500mA LDO" --signal "电磁信号调理" '
-              '--symptom "单片机一直复位" --ask "全面检查" --out reports')
+        print('  python scripts/agent.py --project "<工程.eprj3>" --mcu STC32G '
+              '--power "5V转3.3V 500mA LDO" --signal "电磁信号调理" --symptom "单片机一直复位" --out reports')
         return 2
 
     rep = r.build_report("智能车主板")
