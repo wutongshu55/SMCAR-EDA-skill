@@ -16,4 +16,6 @@
 - 待办：录制演示视频；推送到 GitHub 公开仓库。- **修复 555 呼吸灯板连线**：真实网表核查发现原有网络标签坐标错配，导致 TP4056 引脚错连（CE→DISCH 等）、
   电源网(VBUS/VCC/VBAT/GND)全部缺失，板子不可用。已用 EDA CLI 删除 35 个错误标签，按正确拓扑在每个引脚
   坐标重放 41 个网络标签（并将 TP4056 CE 改接 VBUS 实现"插 Type-C 即充电"）。重新导出真实网表复查：
-  9 个网络全部正确（VBUS5/VCC4/VBAT4/GND13/TIMING4/LED_OUT4/DISCH3/PROG2/CONT2），并导出原理图 PNG。
+  9 个网络全部正确（VBUS5/VCC4/VBAT4/GND13/TIMING4/LED_OUT4/DISCH3/PROG2/CONT2），并导出原理图 PNG。- **补全 Type-C CC 下拉（画完）**：在 J1 CC1/CC2 各加 5.1k（R5/R6）下拉到 GND，使 Type-C 充电器识别为受电端、
+  输出 5V，真正实现"插 Type-C 即充电"。真实网表复查：**16 元件 / 11 网络**（新增 CC1、CC2 两网，GND 纳入 R5/R6），
+  其余拓扑不变；导出 PNG。至此原理图功能完整、电气正确、可打样。
