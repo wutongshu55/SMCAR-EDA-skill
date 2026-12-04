@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+eda_export/
+report/
+*.log
+.DS_Store

@@ -1,0 +1,55 @@
+{
+  "_note": "MCU 引脚复用表（示例子集，可替换为完整数据手册整理结果）。functions 为该脚可用功能，检测时按网络用途关键词匹配 functions。",
+  "STM32F103C8": {
+    "package": "LQFP48",
+    "vendor": "ST",
+    "pins": {
+      "PA0": ["ADC0", "TIM2_CH1", "WKUP"],
+      "PA1": ["ADC1", "TIM2_CH2"],
+      "PA2": ["ADC2", "USART2_TX", "TIM2_CH3"],
+      "PA3": ["ADC3", "USART2_RX", "TIM2_CH4"],
+      "PA5": ["ADC5", "SPI1_SCK"],
+      "PA6": ["ADC6", "SPI1_MISO"],
+      "PA7": ["ADC7", "SPI1_MOSI"],
+      "PA8": ["TIM1_CH1", "MCO"],
+      "PA9": ["USART1_TX", "TIM1_CH2"],
+      "PA10": ["USART1_RX", "TIM1_CH3"],
+      "PB0": ["ADC8", "TIM3_CH3"],
+      "PB1": ["ADC9"],
+      "PB6": ["I2C1_SCL", "TIM4_CH1"],
+      "PB7": ["I2C1_SDA", "TIM4_CH2"],
+      "PD0": ["OSC_IN"],
+      "PD1": ["OSC_OUT"]
+    }
+  },
+  "STC32G": {
+    "package": "LQFP64",
+    "vendor": "STC",
+    "pins": {
+      "P0.0": ["ADC0"],
+      "P0.1": ["ADC1"],
+      "P1.0": ["ADC8"],
+      "P1.1": ["ADC9"],
+      "P2.0": ["PWM0", "TIM0"],
+      "P2.1": ["PWM1", "TIM0"],
+      "P3.0": ["UART1_RX"],
+      "P3.1": ["UART1_TX"],
+      "P5.0": ["I2C_SCL"],
+      "P5.1": ["I2C_SDA"]
+    }
+  },
+  "TC264": {
+    "package": "LQFP176",
+    "vendor": "Infineon",
+    "pins": {
+      "P00_0": ["ADC0", "GPT12_T0"],
+      "P00_1": ["ADC1"],
+      "P02_0": ["GTM_PWM0", "TIM0"],
+      "P02_1": ["GTM_PWM1", "TIM0"],
+      "P14_0": ["ASCLIN0_TX", "UART_TX"],
+      "P14_1": ["ASCLIN0_RX", "UART_RX"],
+      "P15_0": ["I2C_SCL"],
+      "P15_1": ["I2C_SDA"]
+    }
+  }
+}

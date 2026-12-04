@@ -1,0 +1,34 @@
+{
+  "_note": "电气排雷规则。关键词与阈值为示例，可按真实经验/数据手册调整。",
+  "netVoltageHints": [
+    { "pattern": "24V|VM|MOTOR_PWR|BAT_PWR", "voltage": 24 },
+    { "pattern": "12V", "voltage": 12 },
+    { "pattern": "5V|VBUS|VCC5", "voltage": 5 },
+    { "pattern": "3V3|3\\.3V|VCC_3V3", "voltage": 3.3 }
+  ],
+  "highCurrentNetPattern": "VM|MOTOR_PWR|BAT_PWR|VBAT_PWR|24V|12V|PWR_IN|POWER",
+  "minTraceWidth_mm": 1.5,
+  "capVoltageDerate": 1.5,
+  "ldoDefaultCurrent_A": 0.5,
+  "ldoDropoutWarn_V": 1.5,
+  "antennaNetKeywords": ["ANT", "RF", "2.4G", "NRF"],
+  "dcdcFeedbackNetPattern": "FB|FEEDBACK|VFB",
+  "netFunctionHints": [
+    { "pattern": "PWM", "func": "MOTOR_PWM" },
+    { "pattern": "ADC|SENSE|CUR|VBAT_SENSE", "func": "ADC" },
+    { "pattern": "TX", "func": "UART_TX" },
+    { "pattern": "RX", "func": "UART_RX" },
+    { "pattern": "SCL|SDA|I2C", "func": "I2C" },
+    { "pattern": "MISO|MOSI|SCK|SPI", "func": "SPI" },
+    { "pattern": "XTAL|OSC", "func": "XTAL" }
+  ],
+  "funcToKeyword": {
+    "MOTOR_PWM": "TIM|PWM|GTM",
+    "ADC": "ADC",
+    "UART_TX": "USART|UART|ASCLIN",
+    "UART_RX": "USART|UART|ASCLIN",
+    "I2C": "I2C|TWI",
+    "SPI": "SPI|QSPI",
+    "XTAL": "OSC|XTAL"
+  }
+}
