@@ -12,13 +12,20 @@
 - **上电即炸**：打样回板缺规范排查流程，盲目上电烧毁 MCU/电机驱动。
 - **软硬割裂**：硬件画完板，软件找引脚难，故障难定位是硬件还是代码。
 
-## 二、四大核心功能（均有可运行脚本）
+## 二、五大核心功能（均有可运行脚本，含 EDA 画板）
 | 能力 | 说明 | 脚本 |
 |------|------|------|
 | ① 引脚冲突自检与智能规划 | 导入工程，识别 STC32G/TC264 等引脚复用；ADC 被配给晶振/高频 PWM 直接报警并给替代引脚 | `analyze.py` / `pin_checker.py` |
 | ② 经典外围电路一键生成 | 输入"7.4V转5V 2A"→推荐 TPS563201 并算反馈电阻/电感/电容；输入"电磁信号调理"→运放+PGA 参考电路 | `power_circuit_generator.py`、`signal_chain_generator.py` |
 | ③ 打样前 DFM 与基础库避坑 | BOM 基础库匹配/贴片附加费、封装丝印极性检查、生成《万用表静态查短路测试清单》 | `bom_dfm_checker.py`、`bom_checker.py` |
 | ④ 软硬件联调 Debug 助手 | 生成引脚映射 Markdown（供软件调用），输入"单片机一直复位"给出排查树 | `pin_mapping_generator.py`、`debug_assistant.py` |
+| ⑤ **EDA 画板（原理图/布线）** | 经 easyeda-cli 打开工程 → 放置元件 → 网络标签/导线连线 → 导出 PNG，均在编辑器真实执行 | easyeda-cli + `references/eda-drawing.md` |
+
+## EDA 画板能力（原理图绘制 / 布线）
+本 skill **具备画板能力**：按 [`references/eda-drawing.md`](references/eda-drawing.md) 用 easyeda-cli 驱动编辑器，
+真实执行「打开工程 → 放置元件 → 网络标签/导线连线 → 导出 PNG」。已在「555 呼吸灯板」上真实跑通
+（清 35 个错误标签、按正确拓扑重放 41 个网络标签、TP4056 CE 接 VBUS，导出网表复验 9 网全对）。
+> 前提：本机安装嘉立创EDA专业版 v4.1.70+ 并打开工程；改动前建议备份；`getNetlist` 会拖垮服务，改用 `getNetlistFile`。
 
 ## 三、统一入口 + 实时进度页
 ```bash
