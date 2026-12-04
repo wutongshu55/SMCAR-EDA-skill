@@ -18,4 +18,6 @@
   坐标重放 41 个网络标签（并将 TP4056 CE 改接 VBUS 实现"插 Type-C 即充电"）。重新导出真实网表复查：
   9 个网络全部正确（VBUS5/VCC4/VBAT4/GND13/TIMING4/LED_OUT4/DISCH3/PROG2/CONT2），并导出原理图 PNG。- **补全 Type-C CC 下拉（画完）**：在 J1 CC1/CC2 各加 5.1k（R5/R6）下拉到 GND，使 Type-C 充电器识别为受电端、
   输出 5V，真正实现"插 Type-C 即充电"。真实网表复查：**16 元件 / 11 网络**（新增 CC1、CC2 两网，GND 纳入 R5/R6），
-  其余拓扑不变；导出 PNG。至此原理图功能完整、电气正确、可打样。
+  其余拓扑不变；导出 PNG。至此原理图功能完整、电气正确、可打样。- **555 板 PCB 进度**：创建并导入 PCB（16 器件全部导入、生成飞线）、自动布局完成(state=completed,100%)、
+  绘制矩形板框(BOARD_OUTLINE, layer11)。自动布线 API 返回 successNetsCount=0（11 网全部失败，beta 引擎在本工程未生成铜线）；
+  结论：PCB 布局+板框就绪，自动布线需在 EDA 图形界面执行或人工布线，脚本侧可继续尝试按网络分批(RoutingNets)/半自动。
