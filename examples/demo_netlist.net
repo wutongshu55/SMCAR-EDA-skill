@@ -1,0 +1,55 @@
+(
+  (Comp (Ref U1) (Value STM32F103C8) (Footprint LQFP48))
+  (Comp (Ref U2) (Value AMS1117-3.3) (Footprint SOT-223))
+  (Comp (Ref U3) (Value NRF24L01) (Footprint Module))
+  (Comp (Ref U4) (Value DRV8701) (Footprint HTSSOP))
+  (Comp (Ref U5) (Value TPS563201) (Footprint SOT-23-6))
+  (Comp (Ref C5) (Value 10uF) (Footprint 0603))
+  (Comp (Ref C1) (Value 100nF) (Footprint 0603))
+  (Comp (Ref C2) (Value 10uF) (Footprint 0805))
+  (Comp (Ref R1) (Value 10k) (Footprint 0603))
+  (Comp (Ref D1) (Value SS34) (Footprint DO-214AC))
+
+  (Net MOTOR_PWM
+    (Node (Ref U1) (Pin PA8))
+    (Node (Ref U4) (Pin IN1)))
+
+  (Net MOTOR_PWM_R
+    (Node (Ref U1) (Pin PB1))
+    (Node (Ref U4) (Pin IN2)))
+
+  (Net SENSOR_ADC
+    (Node (Ref U1) (Pin PA9))
+    (Node (Ref U6) (Pin OUT)))
+
+  (Net VM_24V
+    (Voltage 24)
+    (WireWidth 0.25)
+    (Node (Ref U4) (Pin VM))
+    (Node (Ref C5) (Pin 1))
+    (Node (Ref D1) (Pin K)))
+
+  (Net VCC_5V
+    (Voltage 5)
+    (Node (Ref U2) (Pin 1))
+    (Node (Ref U5) (Pin SW_OUT)))
+
+  (Net VCC_3V3
+    (Voltage 3.3)
+    (Node (Ref U2) (Pin 2))
+    (Node (Ref R1) (Pin 1)))
+
+  (Net ANT_2G4
+    (Node (Ref U3) (Pin ANT)))
+
+  (Net DCDC_FB
+    (Node (Ref U5) (Pin FB))
+    (Node (Ref R1) (Pin 2)))
+
+  (Net GND
+    (Node (Ref C5) (Pin 2))
+    (Node (Ref C1) (Pin 2))
+    (Node (Ref C2) (Pin 2))
+    (Node (Ref U2) (Pin 3))
+    (Node (Ref U4) (Pin GND)))
+)

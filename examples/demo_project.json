@@ -1,0 +1,95 @@
+{
+  "name": "智能车主板-整合演示工程(埋雷)",
+  "description": "用于验证 analyze.py --project 直接从工程审查：含引脚冲突、非基础库、耐压不足、LDO过热等",
+  "components": [
+    {
+      "id": "U1", "designator": "U1", "name": "STM32F103C8", "value": "STM32F103C8", "footprint": "LQFP48",
+      "properties": {"LCSC": "C8734"},
+      "pins": [
+        {"number": "29", "name": "PA8", "function": "TIM1_CH1", "net": "MOTOR_PWM"},
+        {"number": "19", "name": "PB1", "function": "ADC9", "net": "MOTOR_PWM_R"},
+        {"number": "30", "name": "PA9", "function": "USART1_TX", "net": "SENSOR_ADC"},
+        {"number": "48", "name": "VDD", "function": "POWER", "net": "3V3"},
+        {"number": "47", "name": "VSS", "function": "GND", "net": "GND"}
+      ]
+    },
+    {
+      "id": "U2", "designator": "U2", "name": "AMS1117-3.3", "value": "AMS1117-3.3", "footprint": "SOT-223",
+      "properties": {"LCSC": "C123456", "Category": "LDO"},
+      "pins": [
+        {"number": "1", "name": "1", "function": "VIN", "net": "5V"},
+        {"number": "2", "name": "2", "function": "VOUT", "net": "3V3"},
+        {"number": "3", "name": "3", "function": "GND", "net": "GND"}
+      ]
+    },
+    {
+      "id": "U3", "designator": "U3", "name": "NRF24L01", "value": "NRF24L01", "footprint": "Module",
+      "properties": {"LCSC": "C90001"},
+      "pins": [{"number": "1", "name": "ANT", "function": "RF", "net": "ANT_2G4"}]
+    },
+    {
+      "id": "U4", "designator": "U4", "name": "DRV8701", "value": "DRV8701", "footprint": "HTSSOP-16",
+      "properties": {"LCSC": "C90002"},
+      "pins": [
+        {"number": "1", "name": "VM", "function": "PWR", "net": "VM_24V"},
+        {"number": "2", "name": "IN1", "function": "IN", "net": "MOTOR_PWM"},
+        {"number": "3", "name": "IN2", "function": "IN", "net": "MOTOR_PWM_R"}
+      ]
+    },
+    {
+      "id": "U5", "designator": "U5", "name": "TPS563201", "value": "TPS563201", "footprint": "SOT-23-6",
+      "properties": {"LCSC": "C90003"},
+      "pins": [
+        {"number": "1", "name": "SW_OUT", "function": "OUT", "net": "5V"},
+        {"number": "2", "name": "FB", "function": "FB", "net": "DCDC_FB"}
+      ]
+    },
+    {
+      "id": "C5", "designator": "C5", "name": "10uF", "value": "10uF", "footprint": "0603",
+      "properties": {"LCSC": "C88123", "Category": "Cap", "Voltage": "16"},
+      "pins": [{"number": "1", "name": "1", "function": "CAP", "net": "VM_24V"},
+               {"number": "2", "name": "2", "function": "CAP", "net": "GND"}]
+    },
+    {
+      "id": "C1", "designator": "C1", "name": "100nF", "value": "100nF", "footprint": "0603",
+      "properties": {"LCSC": "C25804", "Category": "Cap", "Voltage": "50"},
+      "pins": [{"number": "1", "name": "1", "function": "CAP", "net": "3V3"},
+               {"number": "2", "name": "2", "function": "CAP", "net": "GND"}]
+    },
+    {
+      "id": "C2", "designator": "C2", "name": "10uF", "value": "10uF", "footprint": "0805",
+      "properties": {"LCSC": "C19702", "Category": "Cap", "Voltage": "25"},
+      "pins": [{"number": "1", "name": "1", "function": "CAP", "net": "5V"},
+               {"number": "2", "name": "2", "function": "CAP", "net": "GND"}]
+    },
+    {
+      "id": "R1", "designator": "R1", "name": "10k", "value": "10k", "footprint": "0603",
+      "properties": {"LCSC": "C22843", "Category": "Res"},
+      "pins": [{"number": "1", "name": "1", "function": "RES", "net": "DCDC_FB"},
+               {"number": "2", "name": "2", "function": "RES", "net": "GND"}]
+    },
+    {
+      "id": "R2", "designator": "R2", "name": "10k", "value": "10k", "footprint": "0402",
+      "properties": {"LCSC": "C11111", "Category": "Res"},
+      "pins": [{"number": "1", "name": "1", "function": "RES", "net": "3V3"},
+               {"number": "2", "name": "2", "function": "RES", "net": "GND"}]
+    },
+    {
+      "id": "D1", "designator": "D1", "name": "SS34", "value": "SS34", "footprint": "DO-214AC",
+      "properties": {"LCSC": "C84345", "Category": "Diode"},
+      "pins": [{"number": "1", "name": "K", "function": "CATHODE", "net": "VM_24V"},
+               {"number": "2", "name": "A", "function": "ANODE", "net": "GND"}]
+    }
+  ],
+  "nets": [
+    {"id": "N1", "name": "3V3", "type": "power"},
+    {"id": "N2", "name": "5V", "type": "power"},
+    {"id": "N3", "name": "GND", "type": "ground"},
+    {"id": "N4", "name": "VM_24V", "type": "power"},
+    {"id": "N5", "name": "MOTOR_PWM", "type": "signal"},
+    {"id": "N6", "name": "MOTOR_PWM_R", "type": "signal"},
+    {"id": "N7", "name": "SENSOR_ADC", "type": "signal"},
+    {"id": "N8", "name": "ANT_2G4", "type": "signal"},
+    {"id": "N9", "name": "DCDC_FB", "type": "signal"}
+  ]
+}
