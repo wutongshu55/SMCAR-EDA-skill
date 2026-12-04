@@ -153,6 +153,10 @@ def main():
                    ["--project", proj_json, "--mcu", a.mcu, "--format", "markdown",
                     "--output", os.path.join(out, "pin_mapping.md")], "pin_mapping.txt")
             ran += 1
+            r.step("生成板级分模块测试程序", "test_program_generator.py",
+                   ["--project", a.project, "--mcu", a.mcu,
+                    "--out", os.path.join(out, "tests_gen")], "selftest_gen.txt")
+            ran += 1
             r.step("打样前 DFM + 上电前静态测试清单", "bom_dfm_checker.py",
                    ["--project", proj_json, "--generate-power-on-checklist",
                     "--output", os.path.join(out, "power_on_checklist.md")], "dfm.txt")

@@ -26,6 +26,7 @@ description: >-
 | ③ DFM/基础库避坑 + 上电清单 | BOM 基础库匹配(真实 JLCPCB Part Class)、极性、万用表静态测短路清单 | `bom_dfm_checker.py`、`bom_checker.py` |
 | ④ 联调 Debug | 引脚映射 Markdown + pin_def.h；"单片机一直复位"排查树 | `pin_mapping_generator.py`、`debug_assistant.py` |
 | ⑤ **EDA 画板（原理图/布线）** | 打开工程→放元件→网络标签/导线连线→导出 PNG，均在编辑器真实执行 | easyeda-cli + `references/eda-drawing.md` |
+| ⑥ 板级测试程序生成 | 按原理图识别模块(电源/电机PWM/ADC/I2C/串口/SPI/LED)并生成 C 自检程序 | `test_program_generator.py` |
 
 ## EDA 画板工作流（原理图绘制/布线）
 > 完整可执行指令见 [`references/eda-drawing.md`](references/eda-drawing.md)。要点：
@@ -66,7 +67,7 @@ python scripts/agent.py --project "<工程.eprj3 或 工程目录>" --mcu STC32G
 `agent.py`(统一入口) · `eda_source.py` `eprj3_parser.py` `export_from_eda.py`(EDA 接入/导出) ·
 `netlist_parser.py` `knowledge_loader.py` · `analyze.py` `bom_checker.py` `pin_checker.py` `electrical_checker.py` ·
 `pin_def_generator.py` · `power_circuit_generator.py` `signal_chain_generator.py` `bom_dfm_checker.py`
-`pin_mapping_generator.py` `debug_assistant.py` · `detect-easyeda-cli.*` · 画板见 `references/eda-drawing.md`
+`pin_mapping_generator.py` `debug_assistant.py` `test_program_generator.py` · `detect-easyeda-cli.*` · 画板见 `references/eda-drawing.md`
 
 ## 安装
 把整个目录拷到宿主 Agent 的 skills 目录（如 `~/.claude/skills/smartcar-hw-assistant/`）。宿主模型驱动，无需配置 API Key。画板需本机装嘉立创EDA专业版 v4.1.70+。

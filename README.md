@@ -12,7 +12,7 @@
 - **上电即炸**：打样回板缺规范排查流程，盲目上电烧毁 MCU/电机驱动。
 - **软硬割裂**：硬件画完板，软件找引脚难，故障难定位是硬件还是代码。
 
-## 二、五大核心功能（均有可运行脚本，含 EDA 画板）
+## 二、六大核心功能（均有可运行脚本）
 | 能力 | 说明 | 脚本 |
 |------|------|------|
 | ① 引脚冲突自检与智能规划 | 导入工程，识别 STC32G/TC264 等引脚复用；ADC 被配给晶振/高频 PWM 直接报警并给替代引脚 | `analyze.py` / `pin_checker.py` |
@@ -20,6 +20,7 @@
 | ③ 打样前 DFM 与基础库避坑 | BOM 基础库匹配/贴片附加费、封装丝印极性检查、生成《万用表静态查短路测试清单》 | `bom_dfm_checker.py`、`bom_checker.py` |
 | ④ 软硬件联调 Debug 助手 | 生成引脚映射 Markdown（供软件调用），输入"单片机一直复位"给出排查树 | `pin_mapping_generator.py`、`debug_assistant.py` |
 | ⑤ **EDA 画板（原理图/布线）** | 经 easyeda-cli 打开工程 → 放置元件 → 网络标签/导线连线 → 导出 PNG，均在编辑器真实执行 | easyeda-cli + `references/eda-drawing.md` |
+| ⑥ **板级测试程序生成** | 按原理图识别模块（电源/电机PWM/ADC/I2C/串口/SPI/LED），生成 C 自检程序 `board_selftest.c/.h` + `pin_def.h` | `test_program_generator.py` |
 
 ## EDA 画板能力（原理图绘制 / 布线）
 本 skill **具备画板能力**：按 [`references/eda-drawing.md`](references/eda-drawing.md) 用 easyeda-cli 驱动编辑器，
@@ -56,6 +57,22 @@ python scripts/agent.py --project "<工程.eprj3 或 工程目录>" --mcu STC32G
 - **数据解析层**：解析嘉立创 `.eprj3`（JSON 结构）或经 easyeda-cli 提取真实网表，大模型做拓扑分析与引脚映射。
 - **交互与生成层**：自然语言交互（宿主 Agent）→ 调用脚本计算/生成；可离线跑，也可用 CLI 直连编辑器导出。
 - **知识库（RAG）**：`knowledge/` 内置基础库清单、平替映射、MCU 引脚表、电气规则（可替换为真实规格书/历年方案）。
+
+## 使用流程（从工程到打样/联调）
+以一块智能车主板为例，本 skill 的标准用法（可直接给 `.eprj3`，无需手写 JSON）：
+
+1. **给工程**：把嘉立创 `.eprj3` 工程文件（或工程目录）交给 skill。
+2. **设计审查**：`python scripts/analyze.py --project <工程.eprj3> --mcu STC32G --out report`
+   → 引脚冲突 / 电气排雷 / BOM 基础库 → `report/report.md` + `pin_def.h`。
+3. **经典电路**：`python scripts/agent.py --ask "7.4V转5V 2A"`、`--ask "电磁信号调理 增益100"`。
+4. **DFM + 上电清单**：`python scripts/bom_dfm_checker.py --project <工程.eprj3或转换JSON> --generate-power-on-checklist`。
+5. **生成板级测试程序**：`python scripts/test_program_generator.py --project <工程.eprj3> --mcu STC32G --out tests_gen`
+   → 按识别到的模块生成 `board_selftest.c/.h` + `pin_def.h`，编进 MCU 工程后调用 `board_selftest_run()` 逐项自检。
+6. **软硬件联调**：`python scripts/debug_assistant.py --symptom "单片机一直复位"` 出排查树；
+   `pin_mapping_generator.py` 出引脚映射表给软件同学。
+7. **画板/出图（可选）**：按 `references/eda-drawing.md` 用 easyeda-cli 放元件/连线/导出 PNG；PCB 布局+板框可自动，自动布线建议在 EDA 界面执行。
+
+> 一键全流程（②~⑥）：`python scripts/agent.py --project "<工程.eprj3>" --mcu STC32G --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" --symptom "单片机一直复位" --ask "全面检查" --out reports`
 
 ## 五、快速开始（直接读 .eprj3 工程）
 > 直接传嘉立创 `.eprj3` 工程文件或工程目录即可——skill 会用 easyeda-cli 打开并导出**真实网表**再分析，**无需手写 JSON**。
