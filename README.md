@@ -93,6 +93,23 @@ python scripts/analyze.py --netlist x.net --bom y.csv --mcu STM32F103C8 --out re
 已用 EDA CLI 按正确拓扑重连并复验：真实网表 **9 个网络全部正确**（VBUS5/VCC4/VBAT4/GND13/TIMING4/LED_OUT4/DISCH3/PROG2/CONT2），
 功能链路 Type-C→TP4056充电（CE接VBUS，插线即充）→锂电池→开关→NE555→LED 呼吸；原理图见 `examples/real_555/sch.png`。
 
+## 六·五、PCB 全流程真实验证（2026-12-15）★
+
+在 lceda-pro 4.1.105 上对「555呼吸灯板」跑通从布局到生产的整条链路（此前"自动布线 0/11 失败"的旧结论已更正：
+根因为板框 `'R'` 的 y 误用底边，导致引脚全在框外 + 元件移动后未重算飞线）：
+
+| 环节 | 结果 | 证据 |
+|------|------|------|
+| 布局 | 22 元件，焊盘 bbox **零重叠** | `pcb_verify.json` `component_overlaps=0` |
+| 板框 | 闭合矩形 1330×952mil（33.8×24.2mm） | 引脚全在框内，`outside board outline`=0 |
+| 布线 | 作业模型，49 飞线，**布通率 100%** | 180 段走线 / 19 过孔 |
+| 线宽 | **电源 16mil / 信号 10mil** | 规则覆写布线前设定，先粗后细 |
+| 铺铜 | GND 顶层 + 底层实心 | `pours=2` |
+| DRC | **0 违规**（Clearance/Connection/Netlist 全 0） | `boolean_pass=true, detail_count=0` |
+| 生产文件 | Gerber(16 文件) / 坐标(23×18) / BOM(15×10) | `examples/real_555/555_gerber.zip` 等 |
+
+截图 `examples/real_555/pcb.png`；一键校验：`python -m unittest tests.test_pcb_verify -v`。
+
 ## 七、复现与测试
 > 一键自检（真实逐个运行各功能，输出 PASS/FAIL）：
 > ```bash
@@ -100,7 +117,7 @@ python scripts/analyze.py --netlist x.net --bom y.csv --mcu STM32F103C8 --out re
 > ```
 
 ```bash
-python -m unittest discover -s tests -v        # 14 用例（5 文件）
+python -m unittest discover -s tests -v        # 26 用例（8 文件，含 PCB 全流程证据校验 + 交付合规自检）
 python scripts/agent.py --project "<工程.eprj3>" --mcu STC32G --power "5V转3.3V 500mA LDO" --signal "电磁信号调理" --symptom "单片机一直复位" --ask "全面检查" --out reports
 ```
 
@@ -108,9 +125,9 @@ python scripts/agent.py --project "<工程.eprj3>" --mcu STC32G --power "5V转3.
 | # | 验收要求 | 本实现 | 验证方式 | 状态 |
 |---|---------|--------|----------|------|
 | 1 | 赛事期间新立项、原创 | 本项目赛事期间新开发 | `DEVLOG.md` + git | ✅ |
-| 2 | 实质接入嘉立创EDA工程，非预设 | `.eprj3`/JSON 离线接入 + easyeda-cli 真实导出 | `examples/real_555/`、`board22.json` | ✅ |
-| 3 | 真实功能、可复现可测 | 四大功能脚本 + 14 用例全绿 | `python -m unittest discover -s tests` | ✅ |
-| 4 | 仓库 + 中文README + 验收表 + ≥3测试 | 本README + 验收表 + `tests/`(14用例) | 本仓库 | ✅ |
+| 2 | 实质接入嘉立创EDA工程，非预设 | `.eprj3`/JSON 离线接入 + easyeda-cli 真实导出 + **PCB 全流程实跑** | `examples/real_555/`（含 pcb_verify.json / Gerber）、`board22.json` | ✅ |
+| 3 | 真实功能、可复现可测 | 功能脚本 + **26 用例全绿** + PCB 实跑证据 | `python -m unittest discover -s tests` | ✅ |
+| 4 | 仓库 + 中文README + 验收表 + ≥3测试 | 本README + 验收表 + `tests/`(8 文件 26 用例) | 本仓库 | ✅ |
 | 5 | 完整演示视频 | `video.md` 脚本 | 按脚本录屏 | ⏳ |
 | 6 | 连续开发记录 | git 里程碑 + `DEVLOG.md` | `git log` | ✅ |
 
@@ -124,8 +141,8 @@ smartcar-hw-assistant/
 ├── prompts/system_prompt.md
 ├── knowledge/        # 基础库/平替/MCU引脚/电气规则
 ├── scripts/          # agent.py(统一入口) + 四大功能脚本 + 解析/EDA桥
-├── tests/            # 5 文件 14 用例
-└── examples/         # board22.json(22届主板基准) + real_555(真实网表/PNG) + demo_*
+├── tests/            # 8 文件 26 用例（含 PCB 全流程证据校验 + 交付合规自检）
+└── examples/         # board22.json + real_555(网表/原理图PNG/PCB截图/pcb_verify.json/Gerber/BOM/坐标) + demo_*
 ```
 
 ## 十一、边界与许可

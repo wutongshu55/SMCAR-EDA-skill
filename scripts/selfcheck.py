@@ -39,6 +39,8 @@ def main():
         ("analyze-json", ["python", "scripts/analyze.py", "--project", "examples/board22.json", "--mcu", "STC32G", "--out", "_sc/aj"]),
         ("analyze-netlist", ["python", "scripts/analyze.py", "--netlist", "examples/demo_netlist.net", "--bom", "examples/demo_bom.csv", "--mcu", "STM32F103C8", "--out", "_sc/an"]),
         ("testgen-json", ["python", "scripts/test_program_generator.py", "--project", "examples/board22.json", "--mcu", "STC32G", "--out", "_sc/tg"]),
+        ("pcb-verify", ["python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_pcb_verify.py"]),
+        ("skill-docs", ["python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_skill_docs.py"]),
         ("unittest", ["python", "-m", "unittest", "discover", "-s", "tests"]),
     ]
     if a.eprj3:

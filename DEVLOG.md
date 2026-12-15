@@ -24,3 +24,9 @@
   (x702~2260, y-931~-206, 外扩60mil) 重画板框。复核 PCB 数据正常（16 器件 / 62 焊盘、焊盘网络齐全、飞线正常）。
   但自动布线经 autoRouting、startAutoRouting、按网络 RoutingNets **三种方式均 0/11 成功、0 走线**——判定为 CLI/beta
   自动布线引擎在本环境不可用（非板框/数据问题）。布线需在 EDA 图形界面执行或人工完成。
+## 2026-12-15 — PCB 全流程打通（更正旧结论）
+- **更正**：此前"自动布线 0/11 全失败、引擎不可用"的结论有误。真实根因：①板框 `'R'` 的 y 误按底边传入，框整体下移，布线引擎判定所有引脚在框外；②元件移动后未重算飞线。
+- 修复后对「555呼吸灯板」跑通完整 PCB 链路：22 元件焊盘 bbox 零重叠布局 → 正确板框(1330×952mil) → 作业模型自动布线(49 飞线、布通率 100%、180 段/19 过孔) → 电源 16mil/信号 10mil（`overwriteCurrentRuleConfiguration` 布线前设规则，先粗后细）→ GND 双层铺铜 → **DRC 0 违规**。
+- 新增「生产文件输出」：`getGerberFile`(16 层文件/ZIP)、`getPickAndPlaceFile`(23×18)、`getBomFile`(15×10)；`sys_FileSystem.saveFile` 在 CLI 会弹框，改用 File→base64 由 CLI 侧写盘。
+- 测试：新增 `tests/test_pcb_verify.py`（6 用例，校验 pcb_verify.json 证据）、`tests/test_skill_docs.py`（5 用例，交付合规自检），unittest 由 15 → **26 用例全绿**。
+- 证据：`examples/real_555/{pcb.png, pcb_verify.json, 555_gerber.zip, 555_pnp.xlsx, 555_bom.xlsx}`。

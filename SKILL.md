@@ -33,7 +33,8 @@ description: >-
 1. `detect-easyeda-cli.sh --doctor` 检测 → `lceda-pro open --path <工程.eprj3>` 开会话；
 2. `openDocument(s[0].page[0].uuid)` 打开原理图页；
 3. `sch_PrimitiveComponent.create(dev,x,y)` 放元件（核对引脚数）；`createNetFlag(Power/Ground,net,引脚坐标)` 或 `sch_PrimitiveWire.create` 连线；
-4. `sch_ManufactureData.getPngFile` 导出 PNG；`.eprj3` 两向同步自动落盘。
+4. 导出 PNG 用 `dmt_EditorControl.getCurrentRenderedAreaImage(tabId)`（`getPngFile` 实测返回 undefined，
+   `tabId` 形如 `文档UUID@工程UUID`）；`.eprj3` 两向同步自动落盘。
 > ⚠️ 重连前先删净旧 netflag，避免相邻引脚标签重叠短路；`getNetlist` 会拖垮服务，改用 `getNetlistFile`。
 
 ## 统一入口（含实时进度页）
@@ -62,6 +63,25 @@ python scripts/agent.py --project "<工程.eprj3 或 工程目录>" --mcu STC32G
 
 ## 真实接入 + 真实画板（非预设）
 用 easyeda-cli 真实打开本机「555 呼吸灯板」工程：**通过本 skill 的画板工作流**按正确拓扑重连（清 35 旧标签、重放 41 网络标签、CE 接 VBUS），导出真实网表复验 **9 网全对**（Type-C→TP4056充电→锂电→开关→NE555→LED），并导出 PNG。见 `examples/real_555/`。
+
+## PCB 全流程（布局 → 板框 → 布线 → 铺铜 → DRC → 生产文件）
+
+> 2026-12-15 在 lceda-pro 4.1.105 上对「555呼吸灯板」实跑贯通：22 元件零重叠、电源 16mil / 信号 10mil、
+> 布通率 100%、双层 GND 铺铜、**DRC 0 违规**，并导出 Gerber/BOM/坐标文件。证据见 `examples/real_555/pcb_verify.json`。
+
+前置：`openDocument(pcbUuid)` + `activateDocument(pcbUuid)`（未激活会 `DOCUMENT_NOT_ACTIVE` 或停在 fan-out）。
+
+| 阶段 | 关键 API | 实测要点 |
+|------|----------|----------|
+| 布局 | `pcb_PrimitiveComponent.modify(id,{x,y})` | 用焊盘 bbox 做 AABB 零重叠自检；`startAutoLayout` 会把 TH 压到 SMD 焊盘上 |
+| 板框 | `pcb_MathPolygon.createPolygon(['R',x,yTop,w,h,0,0])` + `pcb_PrimitivePolyline.create('',11,poly,10,false)` | **`'R'` 的 y 是顶边**、向下延伸 h；按底边传会让引脚全在框外，布通率仅 5.5% |
+| 布线 | `startCalculatingRatline()` → `startAutoRouting({cornerStyle:0,existingPrimitiveMode:'keep',optimization:1,layers:[1,2]})` → `getAutoJobStatus(jobId)` | 移动元件后**必须重算飞线**，否则只连 10 条却显示 100%；**勿调 `stopCalculatingRatline`**（`active`=已启用） |
+| 线宽 | `overwriteCurrentRuleConfiguration(cfg)` 把 Track 默认改 0.4064mm(16mil) | 事后加粗吃间距报 60+ Clearance；先按 16mil 全布、再信号细化 10mil（变细不新增违规） |
+| 铺铜 | `pcb_PrimitivePour.create('GND',layer,poly,'solid',false,name,0,10,false)` + `rebuildAllCopperRegions()` | 顶层+底层；贴焊盘会报 SMD Pad to Slot Region，内缩 20mil |
+| DRC | `pcb_Drc.check(true,false,false)`（布尔）+ `check(true,false,true)`（分组树，需展平） | DRC 通过≠电路正确，仍需 ERC/DFM/人工；勿为凑 0 乱改规则 |
+| 生产文件 | `pcb_ManufactureData.getGerberFile(name)` / `getPickAndPlaceFile(name,'xlsx','mm')`；`sch_ManufactureData.getBomFile(name,'xlsx')`（需原理图页上下文） | `sys_FileSystem.saveFile` 在 CLI 会弹框不可用 → File 转 base64 由 CLI 侧写盘 |
+
+> 页 UUID 在 `getAllSchematicsInfo()[0].page[0].uuid`（`.pages` / `.children` 不存在）；顶层 uuid 是 Schematic ID。
 
 ## 脚本清单
 `agent.py`(统一入口) · `eda_source.py` `eprj3_parser.py` `export_from_eda.py`(EDA 接入/导出) ·

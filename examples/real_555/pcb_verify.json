@@ -1,0 +1,57 @@
+{
+  "project": "555呼吸灯板(Type-C充电)",
+  "skill_version": "2026-12-15",
+  "eda": {
+    "client": "lceda-pro",
+    "version": "4.1.105.0339a6cd",
+    "mode": "半离线"
+  },
+  "components": 22,
+  "component_overlaps": 0,
+  "nets": 17,
+  "board_outline_mil": {
+    "x1": 770,
+    "x2": 2100,
+    "y_top": -550,
+    "y_bottom": -1502,
+    "width_mil": 1330,
+    "height_mil": 952,
+    "size_mm": "33.8 x 24.2"
+  },
+  "routing": {
+    "engine": "startAutoRouting job model",
+    "routability_pct": 100,
+    "ratlines": 49,
+    "note": "首轮 100%；改 16mil 规则重布 94.4% 后增量补布 VBAT 至全通"
+  },
+  "line_widths": {
+    "power_mil": 16,
+    "signal_mil": 10,
+    "power_nets": ["VBUS", "VBAT", "VCC", "GND"],
+    "method": "overwriteCurrentRuleConfiguration 布线前设定，信号布线后细化"
+  },
+  "track_segments": 180,
+  "vias": 19,
+  "pours": 2,
+  "drc": {
+    "boolean_pass": true,
+    "detail_count": 0,
+    "categories_checked": ["Clearance", "Connection", "Netlist"]
+  },
+  "production_files": {
+    "gerber_file_count": 16,
+    "gerber_size_bytes": 69162,
+    "gerber_layers": ["GTL", "GBL", "GTO", "GBO", "GTS", "GBS", "GTP", "GKO", "GDL", "G1", "G2", "GDD", "PTH_Through.DRL", "PTH_Through_Via.DRL"],
+    "pnp_rows": 23,
+    "pnp_cols": 18,
+    "bom_rows": 15,
+    "bom_cols": 10
+  },
+  "verified_at": "2026-12-15",
+  "screenshots": ["examples/real_555/pcb.png"],
+  "artifacts": [
+    "examples/real_555/555_gerber.zip",
+    "examples/real_555/555_pnp.xlsx",
+    "examples/real_555/555_bom.xlsx"
+  ]
+}

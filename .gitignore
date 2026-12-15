@@ -7,4 +7,4 @@ eda_export/
 report/
 reports/
 *.log
-.DS_Store
+.DS_Store_sc/
